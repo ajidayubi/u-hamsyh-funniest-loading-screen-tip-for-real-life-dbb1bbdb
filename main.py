@@ -21,6 +21,8 @@ def check(tip):
     assert 1 <= len(tip) <= 160, len(tip)
     assert "\n" not in tip and "\r" not in tip
     assert tip.strip() == tip and tip
+    assert tip.isascii() and tip.endswith(".")
+    assert tip.count(".") == 1  # one sentence, as the brief asks
     tip.encode("utf-8")
     return tip
 
